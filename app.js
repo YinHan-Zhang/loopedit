@@ -52,7 +52,7 @@ function split(item,from='Input',to='LoopEdit',position=50){
 for(const [item,start,end,pos] of [
  [GALLERY.find(x=>x.key==='b007'),'pink heart','ruby heart',45],
  [ARC.show.find(x=>x.n===12),'white wolf','pen and ink',50],
- [ARC.show.find(x=>x.n===5),'watercolor bunny','pink bunny',45]
+ [GALLERY.find(x=>x.key==='d03'),'mountain valley','hot air balloons',47]
 ]){
  const fig=el('figure'),cap=el('figcaption');cap.append(start+'  →  ',el('strong',end));
  fig.append(split(item,'Input','LoopEdit',pos),cap);$('#hero').append(fig)
@@ -97,7 +97,7 @@ modal.onkeydown=e=>{if(e.target.tagName==='INPUT'||$('#browse').hidden)return;
 const setName=s=>({'PIE-custom':'PIE custom','EmuEdit':'Emu Edit'}[s]||s);
 const dataset=$('#dataset'),cats=['All','Add','Remove','Replace','Color','Material','Style','Scene','Expression'];
 for(const name of [...new Set(GALLERY.map(r=>r.dataset))].sort())dataset.add(new Option(setName(name),name));
-const pinned=['a05','d03','d32','a04','c13','e17','c37','d09','h08','d21','c03','m020','a24','a11','d48','q0077','m013','show52','h031','p9240','clown','show22','lamp','b011','p8241','q0151','p9128','q0144','q0037'];
+const pinned=['a05','d48','d32','a04','c13','e17','c37','d09','h08','d21','c03','m020','a24','a11','d03','q0077','m013','show52','h031','p9240','clown','show22','lamp','b011','p8241','q0151','p9128','q0144','q0037'];
 const rank=item=>pinned.includes(item.key)?pinned.indexOf(item.key):(item.priority||100)+20;
 const ordered=GALLERY.filter(r=>!r.motionOnly).sort((a,b)=>rank(a)-rank(b));
 let selected=[],limit=12,category=0;
