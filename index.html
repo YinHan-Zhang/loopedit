@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LoopEdit: Training-Free Image Editing via Internal Loop States</title>
+<title>LoopEdit: Towards Training-Free Looped Image Editing</title>
 <meta name="description" content="Explore text-guided image editing with a frozen 258M pixel-space Looped-DiT. Compare results, replay sampling trajectories and inspect PIE-Bench measurements.">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="loop.css">
 <script>try{document.documentElement.dataset.theme=localStorage.loopEditTheme||'dark'}catch{}</script>
@@ -20,9 +20,9 @@
 <main class="wrap">
 <header id="overview">
 <h1><span class="word"><img src="mark.svg" alt="">Loop<b>Edit</b><span class="sr">:</span></span>
-<span class="title">Training-Free Image Editing <span>via Internal Loop States</span></span></h1>
-<div class="authors"><span>Kairan Zhang<sup>1</sup></span><span>Zeyu Wang<sup>2</sup></span><span>Yinhan Zhang<sup>2,†</sup></span></div>
-<div class="affil"><span><sup>1</sup>City University of Hong Kong</span><span><sup>2</sup>The Hong Kong University of Science and Technology</span></div>
+<span class="title">Towards Training-Free Looped Image Editing</span></h1>
+<div class="authors"><span>Kairan Zhang<sup>1,*</sup></span><span>Zeyu Wang<sup>2,*</sup></span><span>Xinyu Wang<sup>3</sup></span><span>Chao Liu<sup>3</sup></span><span>Mark Fong<sup>2</sup></span><span>Yinhan Zhang<sup>2,†</sup></span></div>
+<div class="affil"><span><sup>1</sup>City University of Hong Kong</span><span><sup>2</sup>The Hong Kong University of Science and Technology</span><span><sup>3</sup>Tsinghua University</span></div>
 <div class="actions"><button class="primary" id="watch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.9Q3 1 4 1.5L14 7.4Q15 8 14 8.6L4 14.5Q3 15 3 14Z"/></svg>Watch video <small>0:59</small></button><a class="btn" href="assets/teaser.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4ZM11 2v5h5M7 11h6m-6 3h4"/></svg>Teaser PDF</a><a class="btn" href="#cite"><span class="braces">{ }</span>BibTeX</a></div>
 <div class="hero" id="hero"></div><div id="dots"></div>
 <p class="summary">LoopEdit uses the internal states of a <strong>frozen 258M Looped-DiT</strong> to decide where to edit and keep unrelated regions close to the source. It works directly in pixel space, without training, a VAE, inversion or an external segmentor.</p>
@@ -157,8 +157,8 @@
 </section>
 <section id="cite"><div class="between"><h2>BibTeX</h2><button id="copy" class="btn">Copy</button></div>
 <pre>@misc{zhangloopedit,
-  title = {LoopEdit: Training-Free Image Editing via Internal Loop States},
-  author = {Zhang, Kairan and Wang, Zeyu and Zhang, Yinhan},
+  title = {LoopEdit: Towards Training-Free Looped Image Editing},
+  author = {Zhang, Kairan and Wang, Zeyu and Wang, Xinyu and Liu, Chao and Fong, Mark and Zhang, Yinhan},
   note = {Manuscript}
 }</pre></section>
 </main>
