@@ -1,0 +1,142 @@
+#trajectory{gap:32px}
+#trajectory .demo{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.demo+.demo{margin-top:20px}
+.demoHead,.endLabels{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.demoHead h3{font-size:clamp(21px,2.1vw,27px);font-weight:650;letter-spacing:-.036em}
+.demoHead h3 span{display:inline-block;margin-right:15px;color:var(--mint);font:500 .69em var(--mono);letter-spacing:.01em;vertical-align:.09em}
+.demo .speed{min-width:93px}.demo .play{min-width:70px}
+#trajectory .screen,.demoCard{background:radial-gradient(ellipse at 47% 40%,#191e33,#0c111e 73%);border:1px solid #2b3449;color:#edf1fe;border-radius:16px;overflow:hidden;padding:clamp(14px,2.2vw,30px)}
+#trajectory .screen #motionTitle{font-size:clamp(17px,1.8vw,24px);font-weight:570;margin-bottom:12px}
+#trajectory .frame img,#trajectory .frame canvas,#trajectory #maskLayer{transform-origin:var(--focus,52% 40%);transition:transform .4s}
+#trajectory .detail .frame>*{transform:scale(var(--zoom,1.65))}
+.screen[data-sample=rider]{--focus:66% 34%;--zoom:1.8}
+.screen[data-sample=glider]{--focus:80% 37%;--zoom:2.12}
+#signal{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#trajectory .ring .tip{fill:#7af5dd;stroke:none}
+#trajectory .passes{stroke:#a898fa;stroke-width:3.4;opacity:.76}
+#trajectory .arc{stroke-linecap:round}
+#trajectory #counter{z-index:1}
+#trajectory .ring strong{font-size:clamp(16px,2vw,28px)}
+#trajectory #phase{font-variant-numeric:tabular-nums}
+#trajectory #motionNote,.demoNote{margin:19px auto 0;text-align:center;color:#bdcbe3;font-size:15px;line-height:1.5;max-width:none;text-wrap:balance}
+.demoCard{--heat:#ffac83;--aqua:#72ebcf;--muted:#afbbd5}
+.triplet figcaption{font-size:15px;font-weight:600;margin-bottom:10px}
+.endFrame,.frame{border-radius:10px;aspect-ratio:1;overflow:hidden}
+#plotToggle{min-width:101px}
+#wbPlot{grid-column:span 2;align-self:center;width:min(100%,600px);justify-self:center}
+#wbPlot .chartLegend{display:flex;gap:12%;margin:14px 0 6px}
+#wbPlot .chartLegend strong{font-size:clamp(23px,2.4vw,32px)}
+#wbPlot .chartTitle{font-size:clamp(17px,1.8vw,24px)}
+.wbGrid.plot figure:not(:first-child){display:none}
+#probeStep:disabled{opacity:.82;cursor:default;appearance:none;text-align:center}
+#probeStep{min-width:96px}
+#projection .demoNote{margin-top:12px}
+.chartTitle{font-size:clamp(19px,2vw,26px);letter-spacing:-.035em;font-weight:650;line-height:1.25}
+.chartSub,.endLabels span{font-size:14px;color:var(--muted)}
+.chartSub{margin-top:5px}
+.chartLegend{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 5px}
+.chartLegend div{color:var(--heat);font-size:14px;font-weight:550}
+.chartLegend div:last-child,.triplet figure:last-child{color:var(--aqua)}
+.chartLegend div:before{content:'';display:inline-block;width:20px;border-top:2px dashed;vertical-align:middle;margin-right:9px}
+.chartLegend div:last-child:before{border-top-style:solid}
+.chartLegend strong{display:block;font-size:clamp(28px,3vw,39px);letter-spacing:-.04em;line-height:1.2;margin-top:3px;font-variant-numeric:tabular-nums}
+#trace{width:100%;display:block;overflow:visible}
+#trace text{fill:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+#trace .current{fill:white;font-weight:700}
+.triplet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.endLabels{margin-bottom:18px}
+.endLabels b{font-size:clamp(18px,1.7vw,23px);letter-spacing:-.025em}
+.triplet figure:nth-child(2){color:var(--heat)}
+.endFrame{position:relative}
+.endFrame img{transform-origin:0 0;will-change:transform}
+.endFrame i{position:absolute;aspect-ratio:1;border-radius:4px;border:2px solid;box-shadow:0 0 0 700px #090c1838;pointer-events:none}
+@media(max-width:900px){
+ .chartLegend{margin:12px 0 0}.chartLegend div,.chartSub,.triplet figcaption{font-size:13px}
+}
+@media(max-width:700px){
+ #trajectory{gap:23px}
+ #trajectory .demo{gap:11px}
+ .demo+.demo{margin-top:13px}
+ .demoHead{gap:10px}
+ .demoHead h3 span{margin-right:10px}
+ #trajectory #motionNote,.demoNote{font-size:13px;margin-top:12px;min-height:3em}
+ #trajectory .ring strong{font-size:14px}
+ #trajectory .flow #phaseNote{font-size:10px;line-height:1.5;text-align:center}
+ #trajectory .controls .choices{justify-content:flex-start}
+ .chartTitle{font-size:18px}.chartLegend div{font-size:11px}
+ .chartLegend div:before{width:13px;margin-right:5px}
+ .chartLegend{gap:6px}
+ .chartSub,.endLabels span{font-size:12px}
+ #trace text{font-size:19px}
+ #wbPlot{grid-column:1/-1}
+ #wbPlot .chartTitle{text-align:center;font-size:15px}
+ #wbPlot .chartLegend{justify-content:center;margin:8px 0 3px}
+ #wbPlot .chartLegend strong{font-size:20px}
+ .endLabels{display:grid;gap:2px;margin-bottom:10px}
+ .triplet{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .triplet figure:first-child{grid-column:1/-1;width:calc((100% - 9px)/2);margin:auto}
+ .triplet figcaption{text-align:center;margin-bottom:5px;font-size:12px}
+ .endFrame i{border-width:1px}
+}
+/* Same-step token diagnostics and time-aligned RGB ablations */
+.panelHeading,.wbLegend,.wbMetrics,.passMarks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.panelHeading{justify-content:space-between;margin-bottom:18px}
+.panelHeading b{font-size:clamp(18px,1.7vw,23px);letter-spacing:-.025em}
+#pairStep,.passMarks span{font:13px var(--mono);color:var(--muted)}
+.passMarks span{border-bottom:2px solid #394158;padding:4px 3px}
+.passMarks .on,#pairStep{color:var(--aqua);border-color:var(--aqua)}
+.wbGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wbGrid figcaption{font-size:15px;font-weight:600;margin-bottom:8px}
+.wbGrid figure:nth-child(2){color:var(--heat)}
+.wbGrid figure:last-of-type{color:var(--aqua)}
+.wbGrid img,.mapPair{border-radius:10px;aspect-ratio:1;overflow:hidden}
+.mapPair{position:relative;background:#0d1220}
+.mapPair img{opacity:.55}
+.mapPair canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.wbMetrics{justify-content:center;gap:12px 50px;margin:18px 0 10px;font-size:14px;color:var(--muted)}
+.wbMetrics strong{margin-left:12px;font:600 17px var(--mono);letter-spacing:-.5px;color:#edf1fe}
+.wbMetrics #outside{color:var(--aqua)}
+.wbLegend{justify-content:center;gap:8px;color:var(--muted);font-size:12px}
+.wbLegend i{width:132px;height:6px;border-radius:8px;background:linear-gradient(90deg,#080e21,#302868,#843691,#eb605f,#ffbd5e,#fff9be)}
+.wbLegend span:first-child{margin-right:14px}
+.wbLegend span:last-child{margin-left:8px}
+.wbLegend.plot>:not(:first-child){display:none}
+.wbLegend.plot span:first-child{margin:0}
+.pairFrame{overflow:hidden;aspect-ratio:1;border-radius:10px;background:#0b101b}
+.pairFrame img{transform-origin:0 0;transform:var(--crop,none)}
+.maeChart{display:grid;grid-template-columns:minmax(0,1fr) minmax(175px,20%) 32%;gap:3%;align-items:center;border-top:1px solid #293449;padding-top:14px;margin-top:18px}
+#paired .demoNote{text-align:left;margin:0;font-size:15px;line-height:1.45;text-wrap:pretty;color:#edf1fe}
+#pairMetric{margin-top:8px;font-size:12px;line-height:1.5;color:var(--muted)}
+.maeChart .chartLegend{grid-template-columns:1fr;margin:0;gap:7px}
+.maeChart .chartLegend div{display:flex;align-items:center;font-size:13px;gap:6px}
+.maeChart .chartLegend div:before{width:14px;margin:0}
+.maeChart .chartLegend strong{margin:0 0 0 auto;font-size:clamp(17px,1.65vw,23px);letter-spacing:-.025em}
+#measurement{display:block;width:100%;overflow:visible}
+#measurement text{font-size:13px;fill:var(--muted)}
+#projection .demoNote{font-size:14px}
+@media(max-width:970px){
+ .maeChart{grid-template-columns:1fr 1.4fr;gap:10px 7%}
+ .maeChart>div:first-child{grid-column:1/-1}
+ .wbGrid{gap:10px}
+ .wbGrid figcaption{font-size:13px}
+}
+@media(max-width:700px){
+ .panelHeading{margin-bottom:12px;gap:7px}
+ .passMarks{gap:7px}.passMarks span{font-size:11px}
+ .wbGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wbGrid figure:first-child{grid-column:1/-1;width:45%;justify-self:center}
+ .wbGrid figcaption{text-align:center;font-size:12px}
+ .wbMetrics{display:grid;gap:6px;margin:15px 0;font-size:12px}
+ .wbMetrics div{display:flex;justify-content:space-between;align-items:center}
+ .wbMetrics strong{font-size:14px}
+ .wbLegend{gap:5px;font-size:11px}
+ .wbLegend span:first-child{width:100%;margin:0;text-align:center}
+ #projection .demoNote{font-size:12px;margin-top:10px}
+ #paired .demoNote{font-size:13px;min-height:0}
+ #pairMetric{margin-top:5px}
+ #paired .triplet figure:first-child{width:36%}
+ #paired .triplet figcaption{font-size:clamp(10px,3vw,12px);white-space:nowrap}
+ .maeChart{grid-template-columns:1fr;margin-top:13px;padding-top:12px}
+ .maeChart .chartLegend{gap:4px}
+ #measurement{max-width:380px;justify-self:center}
+}

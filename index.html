@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoopEdit: Training-Free Image Editing via Internal Loop States</title>
+<meta name="description" content="Explore text-guided image editing with a frozen 258M pixel-space Looped-DiT. Compare results, replay sampling trajectories and inspect PIE-Bench measurements.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="loop.css">
+<script>try{document.documentElement.dataset.theme=localStorage.loopEditTheme||'dark'}catch{}</script>
+<script defer src="data.js"></script><script defer src="gallery.js"></script><script defer src="app.js"></script><script defer src="loop-data.js"></script><script defer src="player.js"></script>
+</head>
+<body id="top">
+<nav><div class="wrap nav">
+<a class="brand" href="#top"><img src="mark.svg" alt="">LoopEdit</a>
+<div id="links">
+<a href="#overview">Overview</a><a href="#video">Video</a><a href="#method">Method</a><a href="#trajectory">Loop</a><a href="#gallery">Gallery</a><a href="#compare">Comparisons</a><a href="#study">Ablations</a><a href="#results">Results</a><a href="#cite">BibTeX</a>
+</div>
+<button id="theme" aria-label="Switch theme"></button><button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</div></nav>
+<main class="wrap">
+<header id="overview">
+<h1><span class="word"><img src="mark.svg" alt="">Loop<b>Edit</b><span class="sr">:</span></span>
+<span class="title">Training-Free Image Editing <span>via Internal Loop States</span></span></h1>
+<div class="authors"><span>Kairan Zhang<sup>1</sup></span><span>Zeyu Wang<sup>2</sup></span><span>Yinhan Zhang<sup>3,†</sup></span></div>
+<div class="affil"><span><sup>1</sup>City University of Hong Kong</span><span><sup>2</sup>The Hong Kong University of Science and Technology (Guangzhou)</span><span><sup>3</sup>The Hong Kong University of Science and Technology</span></div>
+<div class="actions"><button class="primary" id="watch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.9Q3 1 4 1.5L14 7.4Q15 8 14 8.6L4 14.5Q3 15 3 14Z"/></svg>Watch video <small>1:00</small></button><a class="btn" href="assets/teaser.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4ZM11 2v5h5M7 11h6m-6 3h4"/></svg>Teaser PDF</a><a class="btn" href="#cite"><span class="braces">{ }</span>BibTeX</a></div>
+<div class="hero" id="hero"></div><div id="dots"></div>
+<p class="summary">LoopEdit uses the internal states of a <strong>frozen 258M Looped-DiT</strong> to decide where to edit and keep unrelated regions close to the source. It works directly in pixel space, without training, a VAE, inversion or an external segmentor.</p>
+<div class="numbers"><div><strong>0.66 s</strong>Fast edit · 20×2</div><div><strong>4.4 GiB</strong>Peak GPU memory</div><div><strong>36.63 dB</strong>BG PSNR · 50×4</div><div><strong>6 / 7</strong>Metrics ahead of 10 baselines</div></div>
+</header>
+<section id="video">
+<div class="between"><h2>Video</h2><a class="textlink" href="assets/LoopEdit.mp4" download>Download MP4 ↓</a></div>
+<video controls playsinline preload="none" poster="assets/poster.jpg" src="assets/LoopEdit.mp4" aria-label="One-minute LoopEdit demonstration with on-screen explanations and instrumental soundtrack"></video>
+<div id="chapters" class="choices"></div>
+</section>
+<section id="method">
+<div class="between"><h2>Inside LoopEdit</h2><a href="assets/method.pdf" class="textlink" target="_blank" rel="noopener">Framework PDF ↗</a></div>
+<p>LoopEdit controls where, how and when two prompt-conditioned branches diverge.</p>
+<button id="framework" aria-label="Enlarge the framework"><img loading="lazy" src="assets/method.png" alt="LoopEdit framework showing scope routing, recurrent projection and the damped trajectory update"></button>
+<div class="steps">
+<article><em>01 / Before sampling</em><h3>Intrinsic Scope Localization</h3><p>The spatial spread of the first-loop difference S₁ determines whether to restyle the whole image. For local edits, LoopEdit combines S₁ with bidirectional attention to changed words to find the editable region.</p></article>
+<article><em>02 / Within each loop</em><h3>Subspace Residual Projection</h3><p>After every local pass, source image tokens replace target tokens outside the region. Text tokens stay free to guide synthesis. A continuous blend at the decoder output softens boundary shifts.</p></article>
+<article><em>03 / Across steps</em><h3>Damped Trajectory Contraction</h3><p>Guidance responds to branch differences and weakens on both branches late in local sampling. Suppressing source residuals in the core reduces ghosting, while reusing noise helps new textures form.</p></article>
+</div>
+</section>
+<section id="trajectory">
+<h2 id="loop">Inside the loop</h2>
+<article class="demo" id="sampling">
+<div class="demoHead"><h3><span>01</span>Where does the edit happen?</h3>
+<div class="controls"><button class="btn" id="motionPlay">Pause</button><button class="btn" id="speed">Speed ×1</button><button class="btn" id="detail">Detail</button></div></div>
+<div class="controls"><div id="samples" class="choices" aria-label="Edit example"></div><select id="moreSamples" aria-label="More edit examples"><option value="">More examples</option></select></div>
+<div class="screen">
+<h3 id="motionTitle"></h3>
+<div class="process">
+<figure><figcaption id="leftTitle">Input</figcaption><div class="frame"><img id="source" alt="Source"></div></figure>
+<div class="flow">
+<span id="model">Frozen Looped-DiT</span>
+<div class="ring">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a795ff"/><stop offset="1" stop-color="#67edd0"/></linearGradient></defs>
+<circle class="orbit" cx="100" cy="100" r="88" pathLength="100"/>
+<circle class="arc" cx="100" cy="100" r="88" pathLength="100" stroke="url(#fade)"/>
+<circle class="passes" cx="100" cy="100" r="74" pathLength="100" stroke-dasharray="23 2" stroke-dashoffset="-1"/>
+<circle class="tip" cx="100" cy="12" r="4.8"/>
+</svg>
+<div id="counter"><strong id="cycle"></strong><span id="phase"></span></div>
+</div><span id="phaseNote"></span>
+</div>
+<figure><figcaption id="rightTitle"></figcaption><div class="frame"><img id="step" alt="LoopEdit output"><canvas id="signal" width="32" height="32" aria-hidden="true"></canvas><svg id="maskLayer" viewBox="0 0 32 32" aria-hidden="true" hidden><path fill-rule="evenodd" fill="#050b19bc"/><path fill="#69f0d420" stroke="#6bf9d9" stroke-width=".07"/></svg></div></figure>
+</div>
+<p id="motionNote"></p></div>
+</article>
+
+<article class="demo" id="projection">
+<div class="demoHead"><h3><span>02</span>Why write back after every loop?</h3>
+<div class="controls"><button class="btn play">Pause</button><button class="btn speed">Speed ×1</button><button class="btn" id="plotToggle" aria-controls="wbPlot" aria-expanded="false">View plot</button></div></div>
+<div class="controls"><div class="choices" id="probeViews" aria-label="Writeback example"></div>
+<select id="probeStep" aria-label="Sampling step"><option value="10">Step 10</option><option value="25" selected>Step 25</option><option value="40">Step 40</option></select></div>
+<div class="demoCard" id="writeback">
+<div class="panelHeading"><b id="writeTask"></b><div class="passMarks" aria-label="Internal loop"></div></div>
+<div class="wbGrid">
+<figure><figcaption>Loop prediction</figcaption><img id="wbPrediction" alt="Decoded target prediction for the selected step"></figure>
+<figure><figcaption>Before writeback</figcaption><div class="mapPair"><img alt=""><canvas width="32" height="32"></canvas></div></figure>
+<figure><figcaption>After writeback</figcaption><div class="mapPair"><img alt=""><canvas width="32" height="32"></canvas></div></figure>
+<div id="wbPlot" hidden>
+<div class="chartTitle">Background drift before writeback</div>
+<div class="chartLegend"><div id="freeSeries">Without writeback<strong id="freeVal"></strong></div><div>LoopEdit<strong id="fullVal"></strong></div></div>
+<svg id="trace" viewBox="0 0 540 222" role="img"></svg>
+</div>
+</div>
+<div class="wbMetrics"><div>Outside the edit <strong id="outside"></strong></div><div>Inside the edit <strong id="inside"></strong></div></div>
+<div class="wbLegend"><span>Mean token difference (L₂) · Before → After</span><span>Low</span><i></i><span>High</span><span>Log scale</span></div>
+<p class="demoNote"></p>
+</div>
+</article>
+
+<article class="demo" id="paired">
+<div class="demoHead"><h3><span>03</span>What changes outside the edit?</h3>
+<div class="controls"><button class="btn play">Pause</button><button class="btn speed">Speed ×1</button><button class="btn" id="pairZoom" hidden>Full view</button><button class="btn" id="compareFinal">Final comparison</button></div></div>
+<div class="controls">
+<select id="intervention" aria-label="Component to disable"><option value="no_anchor">Without writeback</option><option value="no_late_cfg">Without late damping</option></select>
+<div class="choices" id="pairedCases" aria-label="Paired trajectories"></div></div>
+<div class="demoCard">
+<div class="panelHeading"><b id="pairedTitle"></b><span id="pairStep"></span></div>
+<div class="triplet">
+<figure><figcaption>Input</figcaption><div class="pairFrame"><img id="pairInput" alt="Original input"></div></figure>
+<figure><figcaption id="variantLabel"></figcaption><div class="pairFrame"><img id="variantPic" alt="Ablated run"></div></figure>
+<figure><figcaption>LoopEdit</figcaption><div class="pairFrame"><img id="fullPic" alt="Full LoopEdit"></div></figure>
+</div>
+<div class="maeChart">
+<div><p class="demoNote"></p><p class="chartSub" id="pairMetric"></p></div>
+<div class="chartLegend"><div><span id="metricName"></span><strong id="armValue"></strong></div><div>LoopEdit<strong id="baseValue"></strong></div></div>
+<svg id="measurement" role="img" viewBox="0 0 360 126"></svg>
+</div>
+</div>
+</article>
+<article class="demo" id="correction">
+<div class="demoHead"><h3><span>04</span>What removes the ghost outline?</h3>
+<div class="controls"><button class="btn play">Pause</button><button class="btn speed">Speed ×1</button><button class="btn" id="inspectEnd">Compare</button></div></div>
+<div class="controls"><div class="choices" id="removals" aria-label="Removal example"></div></div>
+<div class="demoCard">
+<div class="endLabels"><b id="taskName"></b><span>Final outputs · synchronized zoom</span></div>
+<div class="triplet"></div>
+<p class="demoNote" id="compareNote"></p></div>
+</article>
+</section>
+<section id="gallery">
+<div class="between"><h2>Gallery</h2><span class="meta" id="count"></span></div>
+<div class="between modes"><div id="filters" class="choices"></div><select id="dataset" aria-label="Dataset"><option value="">All datasets</option></select></div>
+<div id="tiles"></div>
+<button id="more" class="btn">Show more edits ↓</button>
+<details class="credits"><summary>Image sources</summary><p>Selected edits from PIE-Bench, custom prompts on PIE inputs, <a href="https://huggingface.co/datasets/ImagenHub/Text_Guided_Image_Editing">ImagenHub</a> (Ku et al., 2023, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://huggingface.co/datasets/facebook/emu_edit_test_set">Emu Edit</a> and <a href="https://huggingface.co/datasets/UCSC-VLAA/HQ-Edit">HQ-Edit</a> (synthetic scenes, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). Custom prompts are labeled in the comparison viewer. Each pair shows the square model input and one selected seed. Only the PIE-Bench evaluation contributes to the scores below.</p></details>
+</section>
+<section id="compare">
+<h2>Comparisons</h2>
+<div class="thumbs" aria-label="Comparison samples"></div>
+<div class="between modes"><h3></h3><span class="note">Select a method below. Drag the red box to inspect details.</span></div>
+<div id="pair"></div><div class="grid" id="methods"></div>
+</section>
+<section id="study">
+<h2 id="ablation">Ablations</h2>
+<div class="choices" id="studyCases"></div>
+<div class="between modes"><h3></h3><span class="note" id="studyNote"></span></div>
+<select id="variant" aria-label="Ablation to compare with LoopEdit"></select><div id="ablGrid"></div>
+<div class="drift">
+<div class="between modes"><h3>With and without anchoring</h3><div class="controls"><button class="btn" id="anchorPlay">Play</button><span class="key">Flow time</span><input type="range" min="0" max="3" value="2" aria-label="Flow time" id="driftTime"><output id="timeLabel" for="driftTime"></output></div></div>
+<div class="snapshots"></div>
+</div>
+</section>
+<section id="results">
+<h2>Results on PIE-Bench</h2>
+<p>Both LoopEdit schedules outperform all ten external baselines on four background metrics and two CLIP scores. UniEdit-Flow has the lowest structure distance.</p>
+<div class="choices" id="tables"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Sortable results"><table></table></div><p id="protocol" class="note"></p>
+<div id="costs"><h3>How much does one edit cost?</h3><div class="choices" id="metric"></div><div id="plot"></div><p class="note">Measured on one RTX PRO 6000 Blackwell Server Edition at 512 × 512. Lower values are better.</p></div>
+<details><summary>What changes with the sampling budget?</summary><p>The standard schedule (50 steps × 4 loops) preserves background and structure better. The fast schedule (20 × 2) uses 49.9 TFLOPs versus 158.2, and takes 0.66 s versus 1.89 s. The paired difference in edited-region CLIP is +0.085 (95% CI −0.031 to +0.196).</p><p>Both schedules use the same four-loop probe. The editable region stays fixed during sampling, so it may miss large expansions or pose changes.</p></details>
+</section>
+<section id="cite"><div class="between"><h2>BibTeX</h2><button id="copy" class="btn">Copy</button></div>
+<pre>@misc{zhangloopedit,
+  title = {LoopEdit: Training-Free Image Editing via Internal Loop States},
+  author = {Zhang, Kairan and Wang, Zeyu and Zhang, Yinhan},
+  note = {Manuscript}
+}</pre></section>
+</main>
+<footer class="wrap between"><a class="brand" href="#top"><img src="mark.svg" alt="">LoopEdit</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-label="Image comparison"><div class="between"><h3></h3><button class="btn" id="close" aria-label="Close viewer">✕</button></div><div id="view"></div><p id="description"></p><div class="between" id="browse"><button class="btn" id="prev">← Previous</button><span class="meta"></span><button class="btn" id="next">Next →</button></div></dialog>
+</body></html>
