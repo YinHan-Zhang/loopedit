@@ -23,7 +23,7 @@
 <span class="title">Towards Training-Free Looped Image Editing</span></h1>
 <div class="authors"><span>Kairan Zhang<sup>1,*</sup></span><span>Zeyu Wang<sup>2,*</sup></span><span>Xinyu Wang<sup>3</sup></span><span>Chao Liu<sup>3</sup></span><span>Mark Fong<sup>2</sup></span><span>Yinhan Zhang<sup>2,†</sup></span></div>
 <div class="affil"><span><sup>1</sup>City University of Hong Kong</span><span><sup>2</sup>The Hong Kong University of Science and Technology</span><span><sup>3</sup>Tsinghua University</span></div>
-<div class="actions"><button class="primary" id="watch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.9Q3 1 4 1.5L14 7.4Q15 8 14 8.6L4 14.5Q3 15 3 14Z"/></svg>Watch video <small>0:59</small></button><a class="btn" href="assets/teaser.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4ZM11 2v5h5M7 11h6m-6 3h4"/></svg>Teaser PDF</a><a class="btn" href="#cite"><span class="braces">{ }</span>BibTeX</a></div>
+<div class="actions"><button class="primary" id="watch"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.9Q3 1 4 1.5L14 7.4Q15 8 14 8.6L4 14.5Q3 15 3 14Z"/></svg>Watch video <small>0:59</small></button><a class="btn" href="https://arxiv.org/html/2612.48609" target="_blank" rel="noopener"><svg viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4ZM11 2v5h5M7 11h6m-6 3h4"/></svg>Paper ↗</a><a class="btn" href="#cite"><span class="braces">{ }</span>BibTeX</a></div>
 <div class="hero" id="hero"></div><div id="dots"></div>
 <p class="summary">LoopEdit uses the internal states of a <strong>frozen 258M Looped-DiT</strong> to decide where to edit and keep unrelated regions close to the source. It works directly in pixel space, without training, a VAE, inversion or an external segmentor.</p>
 <div class="numbers"><div><strong>0.66 s</strong>Fast edit · 20×2</div><div><strong>4.4 GiB</strong>Peak GPU memory</div><div><strong>36.63 dB</strong>BG PSNR · 50×4</div><div><strong>6 / 7</strong>Metrics ahead of 10 baselines</div></div>
@@ -156,10 +156,14 @@
 <details><summary>What changes with the sampling budget?</summary><p>The standard schedule (50 steps × 4 loops) preserves background and structure better. The fast schedule (20 × 2) uses 49.9 TFLOPs versus 158.2, and takes 0.66 s versus 1.89 s. The paired difference in edited-region CLIP is +0.085 (95% CI −0.031 to +0.196).</p><p>Both schedules use the same four-loop probe. The editable region stays fixed during sampling, so it may miss large expansions or pose changes.</p></details>
 </section>
 <section id="cite"><div class="between"><h2>BibTeX</h2><button id="copy" class="btn">Copy</button></div>
-<pre>@misc{zhangloopedit,
-  title = {LoopEdit: Towards Training-Free Looped Image Editing},
-  author = {Zhang, Kairan and Wang, Zeyu and Wang, Xinyu and Liu, Chao and Fong, Mark and Zhang, Yinhan},
-  note = {Manuscript}
+<pre>@misc{zhang2026loopedittrainingfreeloopedimage,
+  title = {LoopEdit: Towards Training-free Looped Image Editing},
+  author = {Kairan Zhang and Zeyu Wang and Xinyu Wang and Chao Liu and Mark Fong and Yinhan Zhang},
+  year = {2026},
+  eprint = {2612.48609},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.48609}
 }</pre></section>
 </main>
 <footer class="wrap between"><a class="brand" href="#top"><img src="mark.svg" alt="">LoopEdit</a><a href="#top">Back to top ↑</a></footer>
